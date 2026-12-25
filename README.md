@@ -8,7 +8,7 @@ This script estimates how much of an AI judge panel's error is shared by all the
 
 An AI judge is a language model that grades another model's replies. A common way to make the grades steadier is to ask several judges and average them. In the simulated demo here, going from 1 judge to 17 lowers the error from 0.207 to 0.143, and no number of similar judges would bring it below 0.139.
 
-**Status:** version 0.1.0. The script has been run on simulated data only, not on verdicts from a real model.
+**Status:** version 0.1.0. So far the script has been run on simulated data only.
 
 ## ⚠️ Warning
 
@@ -36,7 +36,7 @@ This code is provided "as is", without warranty of any kind, as the MIT License 
 
 Five people who all studied from the same wrong answer key will agree with each other, and they will all be wrong. AI judges can do the same thing. If every judge misses the same warning sign in a chatbot reply, the panel looks confident and the miss stays hidden.
 
-I believe an audit should say how much of its error is shared before anyone trusts the agreement. When the shared part is large, the money is better spent on reading the items the judges missed, checking the wording of the criterion and asking more people to review.
+I believe an audit should say how much of its error is shared before anyone trusts the agreement. When the shared part is large, the money is better spent on people who read the missed items and check the wording of the criterion.
 
 ## Based on
 
@@ -86,11 +86,11 @@ Judges on the panel   Expected error
                  17            0.143
 ```
 
-Error here means the average squared gap between a verdict (1 for pass, 0 for fail) and the share of people who would pass the item. It is not a percentage of wrong answers. The script also subtracts the noise that comes from asking only five people.
+Error here means the average squared gap between a verdict (1 for pass, 0 for fail) and the share of people who would pass the item. A judge that always matches a unanimous group scores 0. The script also subtracts the noise that comes from asking only five people.
 
-The first three judges do most of the good. After that, each new judge costs the same and fixes less, because the 0.139 they all share stays where it is.
+Going from one judge to three removes two thirds of the error that a bigger panel can fix. After that, each new judge costs the same and fixes less, because the 0.139 they all share stays where it is.
 
-These numbers come from one simulated data set. Across 1,000 repeats of the simulation, the shared error averaged 0.125, close to the 0.126 built into the design. In 95% of those repeats it landed between 0.088 and 0.162, so 300 items give a rough estimate and not an exact one.
+These numbers come from one simulated data set. Across 1,000 repeats of the simulation, the shared error averaged 0.125, close to the 0.126 built into the design. In 95% of those repeats it landed between 0.088 and 0.162, so treat an estimate from 300 items as a rough one.
 
 ## Use your own data
 
@@ -110,7 +110,7 @@ Three items only show the format. A shared error at or below zero means that non
 
 ## Scope and limits
 
-- **Averages, not majority votes.** The floor applies to a panel that averages its verdicts. A panel that takes a majority vote follows a different curve, and the paper studies that separately.
+- **Averages only.** The floor applies to a panel that averages its verdicts. A panel that takes a majority vote follows a different curve, and the paper studies that separately.
 - **Bigger panels are a prediction.** Any size above your own panel assumes that the new judges behave like the ones you have. A judge with different blind spots could lower the floor.
 - **The human votes matter.** The estimate treats your reviewers as the reference. When the authors changed the group of annotators, their shared error estimate about doubled, so a high number can point to the people as well as the judges.
 - **Contested items count.** If people split 50/50 on an item, any pass or fail verdict sits 0.5 away from them. When all the judges pick the same side, that gap is counted as shared error, even though nobody is clearly wrong.
@@ -126,7 +126,7 @@ Real verdicts and human votes can reveal who reviewed what and how a private rub
 python3 -m unittest discover -s tests
 ```
 
-The ten tests need no model. They check the estimate against a case worked out by hand, against 300 simulated data sets where the right answer is known, and against judges that share nothing or everything. They compare the panel formula with every smaller panel inside the demo and with simulated panels of 17 judges. The rest check that unusable tables are refused and that this README shows exactly what the demo prints. GitHub runs them on every push, along with the demo.
+The ten tests need no model. They check the estimate against a case worked out by hand and against 300 simulated data sets where the right answer is known. Two more cases cover judges that share nothing and judges that share everything. The tests also compare the panel formula with every smaller panel inside the demo and with simulated panels of 17 judges. The rest check that unusable tables are refused and that this README shows exactly what the demo prints. GitHub runs them on every push, along with the demo.
 
 ## Repository layout
 
@@ -151,6 +151,6 @@ Bug reports and suggestions are welcome. See `CONTRIBUTING.md`.
 
 ## Author and license
 
-Sa'Vonye Martin | The Ai Psychologist · [aipsychologist.blog](https://aipsychologist.blog) · [LinkedIn](https://linkedin.com/in/aipsychologist)
+Sa'Vonye Martin | The Ai Psychologist | [aipsychologist.blog](https://aipsychologist.blog) | [LinkedIn](https://linkedin.com/in/aipsychologist)
 
 MIT License. See `LICENSE`.
