@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+
+# Real votes and verdicts stay off GitHub. Keep them in private_data/
+private_data/
