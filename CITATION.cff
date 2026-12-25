@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below, and cite the paper it builds on."
+title: "Shared Judge Error Check"
+abstract: "A local script that estimates how much error a panel of AI judges shares, using several human votes per item, and shows what a bigger panel can and cannot fix. It is a simplified version of a published estimator."
+type: software
+authors:
+  - family-names: "Martin"
+    given-names: "Sa'Vonye"
+    alias: "The Ai Psychologist"
+    website: "https://aipsychologist.blog"
+version: "0.1.0"
+date-released: "2026-12-25"
+license: MIT
+repository-code: "https://github.com/Ai-Psychologist/Shared_Judge_Error_Check"
+keywords:
+  - AI safety
+  - AI evaluation
+  - LLM as a judge
+  - correlated errors
+  - algorithmic fairness
+references:
+  - type: article
+    title: "Rubric-as-a-Variable: A Large-Scale Controlled Study of Rubric Design Properties and LLM-Judge Reliability"
+    authors:
+      - family-names: "Li"
+        given-names: "Chao"
+      - family-names: "Yu"
+        given-names: "Yingying"
+      - family-names: "Sheng"
+        given-names: "Ruixia"
+      - family-names: "Wang"
+        given-names: "Tao"
+      - family-names: "Wu"
+        given-names: "Bengu"
+    year: 2026
+    month: 12
+    url: "https://arxiv.org/abs/2612.22475"
