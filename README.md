@@ -10,6 +10,8 @@ An AI judge is a language model that grades another model's replies. A common wa
 
 **Status:** version 0.1.0. So far the script has been run on simulated data only.
 
+**Companion article:** This is the code that goes with my article [When AI Agents Agree, Are We Measuring Intelligence or Repetition?](https://realaipsychologist.substack.com/p/when-ai-agents-agree-are-we-measuring), published December 25, 2026. The article looks at a different preprint, "More Agents, More Echo". The method in this tool comes from the paper listed under Based on.
+
 ## ⚠️ Warning
 
 Shared Judge Error Check has not been security audited or independently validated. It is research and demonstration code for testing the claims in the cited source. Do not use it in production, on sensitive or personal data, or as the sole basis for a safety, fairness or compliance decision.

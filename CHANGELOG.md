@@ -12,3 +12,4 @@ First release.
 - A demo on simulated data, labeled DEMO DATA.
 - Ten unit tests that need no model.
 - Test runs on GitHub for every push.
+- A link in the README to the companion article on Substack.
